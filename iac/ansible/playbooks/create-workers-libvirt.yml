@@ -22,7 +22,7 @@
     ramMb: "{{ kubeworker_ram_mb | default(4192) | int }}"
     diskSize: 8
     vmCustomize: "{{ customize_type | default('virt-customize') }}"
-    extraVirtInstall: "--network bridge=br-teratan"
+    extraVirtInstall: "--network bridge={{ kubeworker_bridge | default('virbr0') }}"
   pre_tasks:
     - name: Require inventory group hypervisor
       ansible.builtin.assert:

@@ -1,0 +1,19 @@
+---
+# Exposes ingress-nginx controller metrics for an external Prometheus.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-nginx-metrics
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: prom-nginx-metrics.${APPS_DOMAIN:=apps.example.com}
+      http:
+        paths:
+          - backend:
+              service:
+                name: ingress-nginx-controller-metrics
+                port:
+                  number: 10254
+            path: /
+            pathType: Prefix

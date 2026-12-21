@@ -9,7 +9,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: prom-state-metrics.apps.moo.teratan.net
+    - host: prom-state-metrics.${APPS_DOMAIN:=apps.example.com}
       http:
         paths:
           - path: /

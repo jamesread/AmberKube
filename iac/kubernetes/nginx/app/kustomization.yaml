@@ -10,5 +10,6 @@ configMapGenerator:
 
 resources:
   - nginx.yaml
+  - ingress-metrics.yaml
 
 namespace: nginx-system
