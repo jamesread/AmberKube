@@ -9,3 +9,8 @@ resources:
 - deployment.yaml
 - service.yaml
 - ingress.yaml
+
+configMapGenerator:
+- name: kube-state-metrics-customresourcestate
+  files:
+  - flux-resource-state.yaml
