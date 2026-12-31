@@ -18,6 +18,14 @@ metadata:
   name: ingress-nginx
 spec:
   interval: 5m
+  timeout: 10m
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+      remediateLastFailure: true
   chart:
     spec:
       chart: ingress-nginx
@@ -30,3 +38,9 @@ spec:
     - kind: ConfigMap
       name: nginx-values-yaml
       valuesKey: values.yaml
+    # Site-specific overrides (default certificate, TCP services, ...),
+    # supplied by the site repo. Optional, so clusters without one still work.
+    - kind: ConfigMap
+      name: nginx-site-values
+      valuesKey: values.yaml
+      optional: true

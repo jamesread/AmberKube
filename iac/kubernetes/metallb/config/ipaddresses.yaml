@@ -1,0 +1,10 @@
+# LoadBalancer address range. No default for the addresses: a wrong range on
+# someone's LAN is worse than a failed reconcile.
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: ${METALLB_POOL_NAME:=default}
+  namespace: metallb-system
+spec:
+  addresses:
+    - ${METALLB_ADDRESSES}

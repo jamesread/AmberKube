@@ -10,3 +10,9 @@ spec:
   sourceRef:
     kind: GitRepository
     name: flux-system
+  # Site values (APPS_DOMAIN, ...) come from ConfigMap flux-system/cluster-settings,
+  # which the site repo provides. See README "Site settings".
+  postBuild:
+    substituteFrom:
+      - kind: ConfigMap
+        name: cluster-settings

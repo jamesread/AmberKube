@@ -1,17 +1,36 @@
+---
+# Exposes kustomize-controller metrics (gotk_reconcile_condition) for an
+# external Prometheus. The Flux components manifest has no Service for this
+# controller, so define one.
+apiVersion: v1
+kind: Service
+metadata:
+  name: kustomize-controller-metrics
+  namespace: flux-system
+spec:
+  selector:
+    app: kustomize-controller
+  ports:
+    - name: http-prom
+      port: 8080
+      targetPort: http-prom
+      protocol: TCP
+---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: ingress-flux
   namespace: flux-system
 spec:
+  ingressClassName: nginx
   rules:
-  - host: flux-kustomize-prom.k8s.moo.teratan.net
-    http:
-      paths:
-      - backend:
-          service:
-            name: kustomize-controller
-            port:
-              number: 8080
-        path: /
-        pathType: ImplementationSpecific
+    - host: prom-flux-kustomize.${APPS_DOMAIN:=apps.example.com}
+      http:
+        paths:
+          - backend:
+              service:
+                name: kustomize-controller-metrics
+                port:
+                  number: 8080
+            path: /
+            pathType: Prefix
