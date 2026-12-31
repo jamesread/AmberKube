@@ -10,7 +10,8 @@
     [
       "@semantic-release/github",
       {
-        "assets": []
+        "assets": [],
+        "releasedLabels": ["progress: need-feedback-after-release"]
       }
     ],
     [
